@@ -10,6 +10,7 @@ import org.slf4j.LoggerFactory;
 
 public class AmazonHomePage extends BasePage {
 
+    private static final String URL = "https://www.amazon.co.uk";
     private static final Logger log = LoggerFactory.getLogger(AmazonHomePage.class);
     private final By searchBox = By.id("twotabsearchtextbox");
     private final By searchButton = By.id("nav-search-submit-text");
@@ -30,8 +31,6 @@ public class AmazonHomePage extends BasePage {
     private WebElement firstBookPrice;
 
 
-    //private final By firstBadgeIcon = By.id("(//div[@class='puisg-row'])[1]//div[@id='amazonBadges-capsule-view']");
-
     public String bookNameUnderTest = "";
 
     public AmazonHomePage(WebDriver driver) {
@@ -39,11 +38,11 @@ public class AmazonHomePage extends BasePage {
     }
 
     public void open() {
-        driver.get("https://www.amazon.co.uk");
+        driver.get(URL);
         acceptCookiesIfPresent();
         dismissLocationPopupIfPresent();
 
-        waitFor(searchBox); // HARD guarantee element exists
+        waitFor(searchBox);
     }
 
     private void acceptCookiesIfPresent() {

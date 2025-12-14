@@ -1,16 +1,10 @@
 package steps;
 
-
 import hooks.Hooks;
-import io.cucumber.java.After;
 import io.cucumber.java.en.Given;
-import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
-import io.github.bonigarcia.wdm.WebDriverManager;
 import org.junit.Assert;
 import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.chrome.ChromeDriver;
-import pages.AmazonBookPage;
 import pages.AmazonHomePage;
 
 
@@ -52,9 +46,4 @@ public class AmazonHomeSteps {
 
         homePage.openFirstResult();
     }
-
-
-
-
-
 }

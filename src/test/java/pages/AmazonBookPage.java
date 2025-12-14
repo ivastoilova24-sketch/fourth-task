@@ -41,20 +41,6 @@ public class AmazonBookPage extends BasePage {
     @FindBy(id = "NATC_SMART_WAGON_CONF_MSG_SUCCESS")
     private WebElement successMessage;
 
-    //title
-    //(//span[@class='a-truncate-cut'])[1]
-    //paper type
-    //span[contains(@class,'product-binding')]
-    //singlePrice
-    //span[contains(@class,'product-price')]
-    //total_price
-    //span[@id='sc-subtotal-amount-activecart']//span
-    //quantity
-    //span[@data-a-selector='value']
-
-
-
-
     public AmazonBookPage(WebDriver driver) {
         super(driver);
     }
@@ -63,8 +49,6 @@ public class AmazonBookPage extends BasePage {
     public boolean isBookPageDisplayed() {
         return wait.until(ExpectedConditions.visibilityOf(productTitle)).isDisplayed();
     }
-
-
 
     public String getBookTitle() {
         return wait.until(ExpectedConditions.visibilityOf(productTitle)).getText();

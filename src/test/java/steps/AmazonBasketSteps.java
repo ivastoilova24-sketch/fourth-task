@@ -2,14 +2,10 @@ package steps;
 
 
 import hooks.Hooks;
-import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
-import io.cucumber.java.en.When;
 import org.junit.Assert;
 import org.openqa.selenium.WebDriver;
 import pages.AmazonBasketPage;
-import pages.AmazonBookPage;
-import pages.AmazonHomePage;
 
 
 public class AmazonBasketSteps {
@@ -27,7 +23,6 @@ public class AmazonBasketSteps {
         Assert.assertTrue(basketPage.getBasketTotalPrice().contains(AmazonBookSteps.bookPrice));
         Assert.assertTrue(basketPage.getProductType().contains(type));
     }
-
 
     private void setUpDriverOnBasketPage() {
         driver = Hooks.getDriver();

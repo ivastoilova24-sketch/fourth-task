@@ -12,7 +12,6 @@ import pages.AmazonBookPage;
 
 public class AmazonBookSteps {
 
-
     WebDriver driver;
     AmazonBookPage bookPage;
     public static String bookPrice = "";
@@ -34,14 +33,11 @@ public class AmazonBookSteps {
         bookPage.getBadgeIfExists();
         bookPrice = bookPage.getProductPrice();
         Assert.assertFalse(bookPrice.isEmpty());
-
     }
 
     @And("I add book to the basket")
     public void i_add_book_in_cart() {
         bookPage.addBookToCart();
-
-
     }
 
     @Then("I verify product is added correctly in basket")
