@@ -1,0 +1,147 @@
+# Amazon Cucumber Selenium Framework
+
+This project is a **Java + Selenium WebDriver + Cucumber (BDD)** automation framework built using **Page Object Model (POM)**. It automates a basic user flow on **amazon.com**: opening the site, searching for a book, and verifying the book details page.
+
+The framework is designed to be **simple, stable, and beginner-friendly**, while still following real-world best practices.
+
+---
+
+## 📦 Tech Stack
+
+* **Java 11+**
+* **Maven** (build & dependency management)
+* **Selenium WebDriver 4**
+* **Cucumber (BDD)**
+* **JUnit 4**
+* **WebDriverManager**
+
+---
+
+## 📁 Project Structure
+
+```
+amazon-cucumber-project
+│── pom.xml
+│── README.md
+└── src
+    └── test
+        ├── java
+        │   ├── hooks
+        │   │   └── Hooks.java
+        │   ├── pages
+        │   │   ├── BasePage.java
+        │   │   ├── AmazonHomePage.java
+        │   │   └── AmazonBookPage.java
+        │   ├── runners
+        │   │   └── TestRunner.java
+        │   └── steps
+        │       ├── AmazonSteps.java
+        │       └── AmazonBookSteps.java
+        └── resources
+            └── features
+                └── amazon.feature
+```
+
+---
+
+## 🧠 Architecture Overview
+
+### 🔹 Driver Management
+
+**`DriverManager`**
+
+* Holds a single static `WebDriver` instance
+* Allows driver access from any step class
+
+
+Used for:
+
+* Start framework setup
+
+
+---
+
+### 🔹 Hooks
+
+**`Hooks`**
+
+* Manages test lifecycle
+* Uses Cucumber `@Before` and `@After`
+* Creates and quits WebDriver
+
+Responsibilities:
+
+* Browser startup
+* Browser teardown
+* Centralized configuration
+
+---
+
+### 🔹 Page Object Model (POM)
+
+**`BasePage`**
+
+* Parent class for all pages
+* Holds `WebDriver` and `WebDriverWait`
+* Provides reusable wait utilities
+
+**`AmazonHomePage`**
+
+* Opens Amazon homepage
+* Handles cookie & location popups
+
+
+**`AmazonBookPage`**
+
+* Represents the book details page
+
+
+**`OtherPages`**
+
+> Dynamic Amazon elements are handled using **By locators + explicit waits** for stability.
+
+---
+
+🔹 Step Definitions
+
+AmazonSteps
+
+Homepage-related steps
+
+Navigation and search actions
+
+BookSteps
+
+Book details validation steps
+
+Steps are split by responsibility, not by scenario.
+
+🔹 Feature Files
+
+Located under:
+
+src/test/resources/features
+
+Written in Gherkin and describe user behavior in a readable format.
+
+
+TestRunner
+
+Uses JUnit + Cucumber
+
+Defines feature and glue locations
+
+▶️ How to Run the Tests
+Option 1: From IDE
+
+Open TestRunner.java
+
+Run as JUnit Test
+
+Option 2: From Terminal
+mvn test
+
+
+📝 Notes
+
+Interview and demo purposes
